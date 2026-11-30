@@ -16,6 +16,25 @@ function App() {
         }])
     }
 
+    function llamarSiguienteTurno(){
+        setTurnos(prev => prev.map((turno, i) => {
+            const index = prev.findIndex((turno) => turno.estado === 'pendiente')
+            if(i === index) {
+                return {
+                    ...turno,
+                    estado: 'atendiendo'
+                }
+            }
+            if(turno.estado === 'atendiendo') {
+                return {
+                    ...turno,
+                    estado: 'atendido'
+                }
+            }
+            return turno
+        }))
+    }
+
     return (
         <Layout>
             <FormularioTurno 
@@ -23,6 +42,7 @@ function App() {
             />
             <FilaTurnos 
                 turnos={turnos}
+                llamarSiguiente={llamarSiguienteTurno}
             />
         </Layout>
     )

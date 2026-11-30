@@ -18,11 +18,11 @@ export default function FormularioTurno({ onAgregar }: FormularioTurnoProps) {
     // el input aún no existe en el DOM; React guarda el nodo al montarlo.
     const nombreref = useRef<HTMLInputElement>(null)
 
-    function handleChangeNombre(e: ChangeEvent<HTMLInputElement>){
+    function handleChangeNombre(e: ChangeEvent<HTMLInputElement>) {
         setNombre(e.target.value)
     }
-    
-    function handleChangeServicio(e: ChangeEvent<HTMLSelectElement>){
+
+    function handleChangeServicio(e: ChangeEvent<HTMLSelectElement>) {
         setServicioId(e.target.value)
     }
 
@@ -60,7 +60,7 @@ export default function FormularioTurno({ onAgregar }: FormularioTurnoProps) {
     }
 
     return (
-        <div className="flex flex-col gap-10">
+        <div className="flex flex-col gap-6">
             <section className="flex flex-col gap-4">
                 <div className="flex gap-2 items-center">
                     <Plus className="text-primario" width={20} />
@@ -78,7 +78,7 @@ export default function FormularioTurno({ onAgregar }: FormularioTurnoProps) {
                 </div>
             </section>
             <section>
-                <form 
+                <form
                     className="flex flex-col gap-5"
                     onSubmit={handleAgregar}
                 >
@@ -125,7 +125,7 @@ export default function FormularioTurno({ onAgregar }: FormularioTurnoProps) {
                             ))}
                         </select>
                     </div>
-                    { error && <MensajeError /> }
+                    {error && <MensajeError />}
                     <Button type="submit">Agregar Turno</Button>
                 </form>
             </section>
